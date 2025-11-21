@@ -1,0 +1,744 @@
+﻿INCLUDE Irvine32.inc
+
+.data
+    balance DWORD 100
+    wager DWORD 20
+    selectedWager DWORD ?
+    minWager DWORD 5
+    maxWager DWORD 50
+
+    ; Local variables (moved here for simplicity)
+    playerTotal DWORD ?
+    dealerTotal DWORD ?
+    choice DWORD ?
+    userPick DWORD ?
+    ballNumber DWORD ?
+    currentCard DWORD ?
+    betType DWORD ?
+    coinResult DWORD ?
+    reel1 DWORD ?
+    reel2 DWORD ?
+    reel3 DWORD ?
+
+    ; Dice High/Low variables
+    diceRoll1 DWORD ?
+    diceRoll2 DWORD ?
+    diceSum DWORD ?
+    highLowPick DWORD ?
+
+    ; Keno variables
+    kenoNum1 DWORD ?
+    kenoNum2 DWORD ?
+    kenoNum3 DWORD ?
+    kenoDrawn1 DWORD ?
+    kenoDrawn2 DWORD ?
+    kenoDrawn3 DWORD ?
+    kenoDrawn4 DWORD ?
+    kenoDrawn5 DWORD ?
+    kenoMatches DWORD ?
+
+    ; Game statistics
+    bjWins DWORD 0
+    bjLosses DWORD 0
+    rouletteWins DWORD 0
+    rouletteLosses DWORD 0
+    coinWins DWORD 0
+    coinLosses DWORD 0
+    slotsWins DWORD 0
+    slotsLosses DWORD 0
+    diceWins DWORD 0
+    diceLosses DWORD 0
+    kenoWins DWORD 0
+    kenoLosses DWORD 0
+
+    ; Menu strings
+    welcomeMsg BYTE "Welcome to the Casino!", 0dh, 0ah, 0
+    balanceMsg BYTE "Current Balance: $", 0
+    separator BYTE 0dh, 0ah, "======================", 0dh, 0ah, 0
+    menuMsg BYTE "1-Blackjack | 2-Roulette | 3-Coin Flip | 4-Slots | 5-Dice | 6-Keno: ", 0
+    invalidMsg BYTE "Invalid choice! Try again.", 0dh, 0ah, 0
+    gameOverMsg BYTE 0dh, 0ah, "======================", 0dh, 0ah, "Game Over! You're out of money!", 0dh, 0ah, 0
+    rulesPrompt BYTE "Press R for Rules or any other key to play: ", 0
+    pressKeyMsg BYTE "Press any key to continue...", 0dh, 0ah, 0
+    
+    ; Blackjack strings
+    bjTitle BYTE 0dh, 0ah, "=== BLACKJACK ===", 0dh, 0ah, 0
+    bjRules BYTE "RULES: Get closer to 21 than dealer without going over.", 0dh, 0ah
+            BYTE "Cards are worth 1-11. Hit to draw, Stand to stop.", 0dh, 0ah
+            BYTE "Dealer hits until 17+. Win/Lose $20.", 0dh, 0ah, 0dh, 0ah, 0
+    youDrawMsg BYTE "You draw: ", 0
+    dealerDrawsMsg BYTE "Dealer draws: ", 0
+    yourTotalMsg BYTE "Your total: ", 0
+    dealerTotalMsg BYTE "Dealer total: ", 0
+    hitStandMsg BYTE 0dh, 0ah, "Press 1 to Hit, Press 2 to Stand: ", 0
+    bustMsg BYTE 0dh, 0ah, "BUST! You lose $20", 0dh, 0ah, 0
+    winMsg BYTE 0dh, 0ah, "You WIN! +$20", 0dh, 0ah, 0
+    loseMsg BYTE 0dh, 0ah, "You LOSE! -$20", 0dh, 0ah, 0
+    pushMsg BYTE 0dh, 0ah, "PUSH! No money exchanged", 0dh, 0ah, 0
+    dealerTurnMsg BYTE 0dh, 0ah, "--- Dealer's Turn ---", 0dh, 0ah, 0
+    
+    ; Roulette strings
+    rouletteTitle BYTE 0dh, 0ah, "=== ROULETTE ===", 0dh, 0ah, 0
+    rouletteRules BYTE "RULES: Bet on specific number (0-36), Even, or Odd.", 0dh, 0ah
+                  BYTE "Correct number wins $100. Even/Odd match wins $20.", 0dh, 0ah, 0dh, 0ah, 0
+    betTypeMsg BYTE "Press 1 for Specific Number, Press 2 for Even, Press 3 for Odd: ", 0
+    pickNumberMsg BYTE "Pick a number (0-36): ", 0
+    spinMsg BYTE "Spinning the wheel...", 0dh, 0ah, 0
+    ballLandedMsg BYTE "Ball landed on: ", 0
+    evenBetMsg BYTE "You bet on EVEN numbers", 0dh, 0ah, 0
+    oddBetMsg BYTE "You bet on ODD numbers", 0dh, 0ah, 0
+    rouletteNumberWinMsg BYTE 0dh, 0ah, "You WIN! +$100", 0dh, 0ah, 0
+    rouletteEvenOddWinMsg BYTE 0dh, 0ah, "You WIN! +$20", 0dh, 0ah, 0
+    
+    ; Coin Flip strings
+    coinFlipTitle BYTE 0dh, 0ah, "=== COIN FLIP ===", 0dh, 0ah, 0
+    coinFlipRules BYTE "RULES: Simple coin flip - pick Heads or Tails.", 0dh, 0ah
+                  BYTE "Coin flips randomly. Match wins $20, wrong loses $20.", 0dh, 0ah, 0dh, 0ah, 0
+    pickHeadsOrTails BYTE "Press 1 for Heads, Press 2 for Tails: ", 0
+    flippingMsg BYTE "Flipping the coin...", 0dh, 0ah, 0
+    headsMsg BYTE "Result: HEADS", 0dh, 0ah, 0
+    tailsMsg BYTE "Result: TAILS", 0dh, 0ah, 0
+    
+    ; Slots strings
+    slotsTitle BYTE 0dh, 0ah, "=== SLOT MACHINE ===", 0dh, 0ah, 0
+    slotsRules BYTE "RULES: 3 reels spin (1-7). Match all 3 for JACKPOT!", 0dh, 0ah
+               BYTE "3 match = +$100 | 2 match = +$20 | No match = -$20", 0dh, 0ah, 0dh, 0ah, 0
+    spinningMsg BYTE "Spinning the reels...", 0dh, 0ah, 0
+    reelDisplay BYTE "[ ] [ ] [ ]", 0dh, 0ah, 0
+    jackpotMsg BYTE 0dh, 0ah, "JACKPOT!!! All 3 match! +$100", 0dh, 0ah, 0
+    twoMatchMsg BYTE 0dh, 0ah, "Two match! +$20", 0dh, 0ah, 0
+    noMatchMsg BYTE 0dh, 0ah, "No match. -$20", 0dh, 0ah, 0
+
+    ; Dice High/Low strings
+    diceTitle BYTE 0dh, 0ah, "=== DICE HIGH/LOW ===", 0dh, 0ah, 0
+    diceRules BYTE "RULES: Bet if 2 dice will total HIGH (>7) or LOW (<7).", 0dh, 0ah
+              BYTE "Exactly 7 = House wins! Correct bet = +$20, Wrong = -$20", 0dh, 0ah, 0dh, 0ah, 0
+    highLowPrompt BYTE "Press 1 for HIGH (>7), Press 2 for LOW (<7): ", 0
+    rollingDiceMsg BYTE "Rolling the dice...", 0dh, 0ah, 0
+    dice1Msg BYTE "Dice 1: ", 0
+    dice2Msg BYTE "Dice 2: ", 0
+    diceSumMsg BYTE "Total: ", 0
+    houseWinsMsg BYTE 0dh, 0ah, "Exactly 7! HOUSE WINS! -$20", 0dh, 0ah, 0
+    highWinMsg BYTE 0dh, 0ah, "HIGH wins! +$20", 0dh, 0ah, 0
+    lowWinMsg BYTE 0dh, 0ah, "LOW wins! +$20", 0dh, 0ah, 0
+
+    ; Keno strings
+    kenoTitle BYTE 0dh, 0ah, "=== KENO ===", 0dh, 0ah, 0
+    kenoRules BYTE "RULES: Pick 3 numbers (1-10). We draw 5 numbers.", 0dh, 0ah
+              BYTE "3 matches = +$100 | 2 matches = +$20 | 1 match = +$5 | 0 = -$20", 0dh, 0ah, 0dh, 0ah, 0
+    pickNum1Msg BYTE "Pick number 1 (1-10): ", 0
+    pickNum2Msg BYTE "Pick number 2 (1-10): ", 0
+    pickNum3Msg BYTE "Pick number 3 (1-10): ", 0
+    drawingMsg BYTE "Drawing 5 numbers...", 0dh, 0ah, 0
+    drawnNumbersMsg BYTE "Drawn: ", 0
+    yourNumbersMsg BYTE "Your picks: ", 0
+    matchesMsg BYTE "Matches: ", 0
+    keno3MatchMsg BYTE 0dh, 0ah, "3 MATCHES! JACKPOT! +$100", 0dh, 0ah, 0
+    keno2MatchMsg BYTE 0dh, 0ah, "2 matches! +$20", 0dh, 0ah, 0
+    keno1MatchMsg BYTE 0dh, 0ah, "1 match. +$5", 0dh, 0ah, 0
+    keno0MatchMsg BYTE 0dh, 0ah, "No matches. -$20", 0dh, 0ah, 0
+
+    ; Wager selection strings
+    wagerPrompt BYTE 0dh, 0ah, "Select your wager:", 0dh, 0ah
+                BYTE "1 - $5 | 2 - $10 | 3 - $20 | 4 - $50", 0dh, 0ah
+                BYTE "Enter choice (1-4): ", 0
+    invalidWagerMsg BYTE "Invalid wager! Try again.", 0dh, 0ah, 0
+    insufficientFundsMsg BYTE "Insufficient funds! Choose a lower wager.", 0dh, 0ah, 0
+    currentWagerMsg BYTE "Current wager: $", 0
+
+    ; Play again strings
+    playAgainMsg BYTE 0dh, 0ah, "Play ", 0
+    againMsg BYTE " again? (Y/N): ", 0
+
+    ; Visual feedback strings
+    lowBalanceWarning BYTE 0dh, 0ah, "*** WARNING: Low balance! ***", 0dh, 0ah, 0
+    bigWinMsg BYTE 0dh, 0ah, "*** BIG WIN!!! ***", 0dh, 0ah, 0
+    balanceAfterGame BYTE "Balance after game: $", 0
+
+    ; Statistics display strings
+    statsHeader BYTE 0dh, 0ah, "======================", 0dh, 0ah
+                BYTE "  GAME STATISTICS", 0dh, 0ah
+                BYTE "======================", 0dh, 0ah, 0
+    bjStatsMsg BYTE "Blackjack    - Wins: ", 0
+    rouletteStatsMsg BYTE "Roulette     - Wins: ", 0
+    coinStatsMsg BYTE "Coin Flip    - Wins: ", 0
+    slotsStatsMsg BYTE "Slots        - Wins: ", 0
+    diceStatsMsg BYTE "Dice H/L     - Wins: ", 0
+    kenoStatsMsg BYTE "Keno         - Wins: ", 0
+    lossesLabel BYTE " | Losses: ", 0
+    totalLabel BYTE " | Total: ", 0
+    statsFooter BYTE "======================", 0dh, 0ah, 0
+
+    ; Slots animation strings
+    spinFrame1 BYTE 0dh, "[ ? ] [ ? ] [ ? ]", 0
+    spinFrame2 BYTE 0dh, "[ * ] [ * ] [ * ]", 0
+
+.code
+main PROC
+    call Randomize  ; Seed random number generator
+    
+    ; Display welcome message
+    mov edx, OFFSET welcomeMsg
+    call WriteString
+    
+GameLoop:
+    ; Check if player is broke or has less than minimum wager
+    mov eax, balance
+    cmp eax, minWager
+    jl GameOver
+
+    ; Display balance
+    call DisplayBalance
+
+    ; Prompt for wager selection
+    call SelectWager
+
+    ; Display separator and menu
+    mov edx, OFFSET separator
+    call WriteString
+    mov edx, OFFSET menuMsg
+    call WriteString
+    call ReadInt
+    
+    ; Check choice
+    cmp eax, 1
+    je PlayBlackjack
+    cmp eax, 2
+    je PlayRoulette
+    cmp eax, 3
+    je PlayCoinFlip
+    cmp eax, 4
+    je PlaySlots
+    cmp eax, 5
+    je PlayDiceHighLow
+    cmp eax, 6
+    je PlayKeno
+
+    ; Invalid choice
+    mov edx, OFFSET invalidMsg
+    call WriteString
+    jmp GameLoop
+    
+PlayBlackjack:
+    call Blackjack
+    jmp GameLoop
+    
+PlayRoulette:
+    call Roulette
+    jmp GameLoop
+    
+PlayCoinFlip:
+    call CoinFlip
+    jmp GameLoop
+    
+PlaySlots:
+    call Slots
+    jmp GameLoop
+
+PlayDiceHighLow:
+    call DiceHighLow
+    jmp GameLoop
+
+PlayKeno:
+    call Keno
+    jmp GameLoop
+
+GameOver:
+    mov edx, OFFSET gameOverMsg
+    call WriteString
+
+    ; Display statistics before exiting
+    call DisplayStatistics
+
+    exit
+main ENDP
+
+;---------------------------------------
+DisplayBalance PROC
+;---------------------------------------
+    mov edx, OFFSET balanceMsg
+    call WriteString
+    mov eax, balance
+    call WriteDec
+    call Crlf
+    ret
+DisplayBalance ENDP
+
+;---------------------------------------
+SelectWager PROC
+; Prompts user to select wager amount from $5, $10, $20, $50
+; Validates selection and checks against balance
+; Returns: EAX = selected wager amount (5, 10, 20, or 50)
+;          Also updates 'wager' variable
+;---------------------------------------
+SelectWagerStart:
+    ; Display wager menu
+    mov edx, OFFSET wagerPrompt
+    call WriteString
+    call ReadInt
+
+    ; Validate input (1-4)
+    cmp eax, 1
+    jl InvalidWager
+    cmp eax, 4
+    jg InvalidWager
+
+    ; Convert choice to dollar amount
+    cmp eax, 1
+    je SetWager5
+    cmp eax, 2
+    je SetWager10
+    cmp eax, 3
+    je SetWager20
+    cmp eax, 4
+    je SetWager50
+
+SetWager5:
+    mov eax, 5
+    jmp ValidateBalance
+
+SetWager10:
+    mov eax, 10
+    jmp ValidateBalance
+
+SetWager20:
+    mov eax, 20
+    jmp ValidateBalance
+
+SetWager50:
+    mov eax, 50
+    jmp ValidateBalance
+
+ValidateBalance:
+    ; Check if balance >= wager
+    mov ebx, balance
+    cmp ebx, eax
+    jl InsufficientFunds
+
+    ; Valid wager - store it
+    mov wager, eax
+
+    ; Display selected wager
+    mov edx, OFFSET currentWagerMsg
+    call WriteString
+    mov eax, wager
+    call WriteDec
+    call Crlf
+
+    mov eax, wager
+    ret
+
+InvalidWager:
+    mov edx, OFFSET invalidWagerMsg
+    call WriteString
+    jmp SelectWagerStart
+
+InsufficientFunds:
+    mov edx, OFFSET insufficientFundsMsg
+    call WriteString
+    jmp SelectWagerStart
+
+SelectWager ENDP
+
+;---------------------------------------
+CheckAndDisplayFeedback PROC
+; Checks for low balance and displays warning
+; Checks for big wins and displays celebration
+; Input: EAX = amount won/lost (positive for win, negative for loss)
+;---------------------------------------
+    push eax  ; Save win amount
+
+    ; Check for big win (>= $100)
+    cmp eax, 100
+    jge ShowBigWin
+    jmp CheckLowBalance
+
+ShowBigWin:
+    mov edx, OFFSET bigWinMsg
+    call WriteString
+
+CheckLowBalance:
+    ; Check if balance <= $20
+    cmp balance, 20
+    jle ShowLowBalanceWarning
+    jmp DisplayCurrentBalance
+
+ShowLowBalanceWarning:
+    mov edx, OFFSET lowBalanceWarning
+    call WriteString
+
+DisplayCurrentBalance:
+    ; Display balance after game
+    mov edx, OFFSET balanceAfterGame
+    call WriteString
+    mov eax, balance
+    call WriteDec
+    call Crlf
+
+    pop eax  ; Restore win amount
+    ret
+
+CheckAndDisplayFeedback ENDP
+
+;---------------------------------------
+PlayAgainPrompt PROC
+; Prompts user to play again
+; Input: EDX = OFFSET of game name string
+; Returns: EAX = 1 if play again, 0 if return to menu
+;---------------------------------------
+    push edx  ; Save game name pointer
+
+    ; Display "Play [GameName] again? (Y/N): "
+    mov edx, OFFSET playAgainMsg
+    call WriteString
+
+    pop edx  ; Get game name
+    push edx  ; Save it again
+    call WriteString
+
+    mov edx, OFFSET againMsg
+    call WriteString
+
+    ; Read character
+    call ReadChar
+    call WriteChar
+    call Crlf
+
+    ; Check for Y/y
+    cmp al, 'Y'
+    je ReturnPlayAgain
+    cmp al, 'y'
+    je ReturnPlayAgain
+
+    ; Return to menu
+    pop edx  ; Clean stack
+    mov eax, 0
+    ret
+
+ReturnPlayAgain:
+    pop edx  ; Clean stack
+    mov eax, 1
+    ret
+
+PlayAgainPrompt ENDP
+
+;---------------------------------------
+DisplayStatistics PROC
+; Displays game statistics for all 6 games
+; Shows wins, losses, and total games played
+;---------------------------------------
+    mov edx, OFFSET statsHeader
+    call WriteString
+
+    ; Blackjack stats
+    mov edx, OFFSET bjStatsMsg
+    call WriteString
+    mov eax, bjWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, bjLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, bjWins
+    add eax, bjLosses
+    call WriteDec
+    call Crlf
+
+    ; Roulette stats
+    mov edx, OFFSET rouletteStatsMsg
+    call WriteString
+    mov eax, rouletteWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, rouletteLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, rouletteWins
+    add eax, rouletteLosses
+    call WriteDec
+    call Crlf
+
+    ; Coin Flip stats
+    mov edx, OFFSET coinStatsMsg
+    call WriteString
+    mov eax, coinWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, coinLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, coinWins
+    add eax, coinLosses
+    call WriteDec
+    call Crlf
+
+    ; Slots stats
+    mov edx, OFFSET slotsStatsMsg
+    call WriteString
+    mov eax, slotsWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, slotsLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, slotsWins
+    add eax, slotsLosses
+    call WriteDec
+    call Crlf
+
+    ; Dice High/Low stats
+    mov edx, OFFSET diceStatsMsg
+    call WriteString
+    mov eax, diceWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, diceLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, diceWins
+    add eax, diceLosses
+    call WriteDec
+    call Crlf
+
+    ; Keno stats
+    mov edx, OFFSET kenoStatsMsg
+    call WriteString
+    mov eax, kenoWins
+    call WriteDec
+    mov edx, OFFSET lossesLabel
+    call WriteString
+    mov eax, kenoLosses
+    call WriteDec
+    mov edx, OFFSET totalLabel
+    call WriteString
+    mov eax, kenoWins
+    add eax, kenoLosses
+    call WriteDec
+    call Crlf
+
+    mov edx, OFFSET statsFooter
+    call WriteString
+
+    ret
+
+DisplayStatistics ENDP
+
+;---------------------------------------
+SlotsAnimation PROC
+; Creates spinning animation effect for slots
+; Uses multiple iterations with delay
+;---------------------------------------
+    push ecx  ; Save registers
+
+    mov ecx, 5  ; Number of animation frames
+
+AnimationLoop:
+    ; Display spinning frame 1
+    mov edx, OFFSET spinFrame1
+    call WriteString
+
+    ; Delay
+    mov eax, 100  ; 100ms delay
+    call Delay
+
+    ; Display spinning frame 2
+    mov edx, OFFSET spinFrame2
+    call WriteString
+
+    ; Delay
+    mov eax, 100
+    call Delay
+
+    loop AnimationLoop
+
+    call Crlf  ; New line after animation
+
+    pop ecx  ; Restore registers
+    ret
+
+SlotsAnimation ENDP
+
+;---------------------------------------
+ShowRulesIfRequested PROC
+; Shows rules if user presses 'R' or 'r'
+; Input: EDX = OFFSET of rules string
+; Uses: EAX
+;---------------------------------------
+    push edx  ; Save rules string pointer
+
+    ; Prompt for rules
+    mov edx, OFFSET rulesPrompt
+    call WriteString
+    call ReadChar
+    call WriteChar
+    call Crlf
+    call Crlf
+
+    ; Check if 'R' or 'r'
+    cmp al, 'R'
+    je DisplayRules
+    cmp al, 'r'
+    je DisplayRules
+
+    pop edx  ; Clean up stack
+    ret
+
+DisplayRules:
+    pop edx  ; Get rules string pointer
+    call WriteString
+
+    ; Wait for key press
+    mov edx, OFFSET pressKeyMsg
+    call WriteString
+    call ReadChar
+    call Crlf
+    ret
+
+ShowRulesIfRequested ENDP
+
+;---------------------------------------
+Blackjack PROC
+; Simple blackjack: player and dealer start with 2 cards
+; Player can hit (get another card) or stand
+; Cards are 1-11 in value
+;---------------------------------------
+    mov edx, OFFSET bjTitle
+    call WriteString
+
+    ; Show rules if requested
+    mov edx, OFFSET bjRules
+    call ShowRulesIfRequested
+
+BlackjackStart:
+    ; Initialize totals to 0
+    mov playerTotal, 0
+    mov dealerTotal, 0
+    
+    ; Deal first card to player
+    mov edx, OFFSET youDrawMsg
+    call WriteString
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    mov currentCard, eax
+    call WriteDec
+    call Crlf
+    add playerTotal, eax
+    
+    ; Deal second card to player
+    mov edx, OFFSET youDrawMsg
+    call WriteString
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    mov currentCard, eax
+    call WriteDec
+    call Crlf
+    add playerTotal, eax
+    
+    ; Show player total
+    mov edx, OFFSET yourTotalMsg
+    call WriteString
+    mov eax, playerTotal
+    call WriteDec
+    call Crlf
+    
+    ; Deal first card to dealer (shown)
+    mov edx, OFFSET dealerDrawsMsg
+    call WriteString
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    mov currentCard, eax
+    call WriteDec
+    call Crlf
+    add dealerTotal, eax
+    
+    ; Deal second card to dealer (hidden - we just add it)
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    add dealerTotal, eax
+    
+PlayerTurn:
+    ; Check if bust
+    cmp playerTotal, 21
+    jg PlayerBust
+    
+    ; Hit or stand?
+    mov edx, OFFSET hitStandMsg
+    call WriteString
+    call ReadInt
+    mov choice, eax
+    
+    cmp choice, 1
+    jne DealerTurn
+    
+    ; Hit: deal another card
+    mov edx, OFFSET youDrawMsg
+    call WriteString
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    mov currentCard, eax
+    call WriteDec
+    call Crlf
+    add playerTotal, eax
+    
+    ; Show updated total
+    mov edx, OFFSET yourTotalMsg
+    call WriteString
+    mov eax, playerTotal
+    call WriteDec
+    call Crlf
+    
+    jmp PlayerTurn
+    
+PlayerBust:
+    inc bjLosses
+
+    mov edx, OFFSET bustMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET bjTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je BlackjackStart
+    ret
+    
+DealerTurn:
+    mov edx, OFFSET dealerTurnMsg
+    call WriteString
+    
+    ; Reveal dealer's hidden card by showing total
+    mov edx, OFFSET dealerTotalMsg
+    call WriteString
+    mov eax, dealerTotal
+    call WriteDec
+    call Crlf
+    
+DealerHit:
+    cmp dealerTotal, 17
+    jge CompareHands
+    
+    ; Dealer hits
+    mov edx, OFFSET dealerDrawsMsg
+    call WriteString
