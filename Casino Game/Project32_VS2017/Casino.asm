@@ -742,3 +742,23 @@ DealerHit:
     ; Dealer hits
     mov edx, OFFSET dealerDrawsMsg
     call WriteString
+    mov eax, 11
+    call RandomRange
+    add eax, 1
+    mov currentCard, eax
+    call WriteDec
+    call Crlf
+    add dealerTotal, eax
+    
+    ; Show dealer's new total
+    mov edx, OFFSET dealerTotalMsg
+    call WriteString
+    mov eax, dealerTotal
+    call WriteDec
+    call Crlf
+    
+    jmp DealerHit
+    
+CompareHands:
+    ; Check dealer bust
+    cmp dealerTotal, 21
