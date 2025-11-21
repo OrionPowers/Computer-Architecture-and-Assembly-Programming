@@ -762,3 +762,23 @@ DealerHit:
 CompareHands:
     ; Check dealer bust
     cmp dealerTotal, 21
+    jg PlayerWins
+    
+    ; Compare totals
+    mov eax, playerTotal
+    cmp eax, dealerTotal
+    jg PlayerWins
+    jl PlayerLoses
+    
+    ; Push
+    mov edx, OFFSET pushMsg
+    call WriteString
+
+    ; No balance change, feedback with 0
+    mov eax, 0
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET bjTitle
+    call PlayAgainPrompt
+    cmp eax, 1
