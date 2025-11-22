@@ -802,3 +802,23 @@ PlayerWins:
     call PlayAgainPrompt
     cmp eax, 1
     je BlackjackStart
+    ret
+
+PlayerLoses:
+    inc bjLosses
+
+    mov edx, OFFSET loseMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET bjTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je BlackjackStart
