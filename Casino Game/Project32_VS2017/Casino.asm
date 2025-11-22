@@ -782,3 +782,23 @@ CompareHands:
     mov edx, OFFSET bjTitle
     call PlayAgainPrompt
     cmp eax, 1
+    je BlackjackStart
+    ret
+
+PlayerWins:
+    inc bjWins
+
+    mov edx, OFFSET winMsg
+    call WriteString
+    mov eax, wager
+    add balance, eax
+
+    ; Feedback
+    mov eax, wager
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET bjTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je BlackjackStart
