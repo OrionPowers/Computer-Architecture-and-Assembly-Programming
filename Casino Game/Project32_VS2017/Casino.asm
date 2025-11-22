@@ -822,3 +822,23 @@ PlayerLoses:
     call PlayAgainPrompt
     cmp eax, 1
     je BlackjackStart
+    ret
+    
+Blackjack ENDP
+
+;---------------------------------------
+Roulette PROC
+; Roulette: pick specific number (0-36), even, or odd
+; Ball lands on random 0-36
+; Specific number match = win, even/odd match = win
+;---------------------------------------
+    mov edx, OFFSET rouletteTitle
+    call WriteString
+
+    ; Show rules if requested
+    mov edx, OFFSET rouletteRules
+    call ShowRulesIfRequested
+
+RouletteStart:
+    ; Get bet type
+    mov edx, OFFSET betTypeMsg
