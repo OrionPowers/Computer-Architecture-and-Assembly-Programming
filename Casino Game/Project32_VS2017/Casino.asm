@@ -842,3 +842,24 @@ Roulette PROC
 RouletteStart:
     ; Get bet type
     mov edx, OFFSET betTypeMsg
+    call WriteString
+    call ReadInt
+    
+    ; Validate bet type (1, 2, or 3)
+    cmp eax, 1
+    jl InvalidPick
+    cmp eax, 3
+    jg InvalidPick
+    
+    mov betType, eax
+    
+    ; If specific number, get the number
+    cmp betType, 1
+    jne SpinWheel
+    
+    mov edx, OFFSET pickNumberMsg
+    call WriteString
+    call ReadInt
+    
+    ; Validate input (0-36)
+    cmp eax, 0
