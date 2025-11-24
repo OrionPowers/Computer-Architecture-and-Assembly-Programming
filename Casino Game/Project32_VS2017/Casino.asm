@@ -863,3 +863,23 @@ RouletteStart:
     
     ; Validate input (0-36)
     cmp eax, 0
+    jl InvalidPick
+    cmp eax, 36
+    jg InvalidPick
+    
+    mov userPick, eax
+    jmp SpinWheel
+    
+SpinWheel:
+    ; Display bet type if even/odd
+    cmp betType, 2
+    jne CheckOddBet
+    mov edx, OFFSET evenBetMsg
+    call WriteString
+    jmp DoSpin
+    
+CheckOddBet:
+    cmp betType, 3
+    jne DoSpin
+    mov edx, OFFSET oddBetMsg
+    call WriteString
