@@ -903,3 +903,23 @@ DoSpin:
     ; Check bet type and determine win
     cmp betType, 1
     je CheckSpecificNumber
+    cmp betType, 2
+    je CheckEven
+    cmp betType, 3
+    je CheckOdd
+    
+CheckSpecificNumber:
+    mov eax, userPick
+    cmp eax, ballNumber
+    je RouletteNumberWin
+    jmp RouletteLose
+
+CheckEven:
+    ; Check if even (divide by 2, check remainder)
+    mov eax, ballNumber
+    mov edx, 0
+    mov ecx, 2
+    div ecx
+    cmp edx, 0
+    je RouletteEvenOddWin
+    jmp RouletteLose
