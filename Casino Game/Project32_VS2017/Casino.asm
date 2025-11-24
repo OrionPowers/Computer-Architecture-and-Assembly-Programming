@@ -883,3 +883,23 @@ CheckOddBet:
     jne DoSpin
     mov edx, OFFSET oddBetMsg
     call WriteString
+    
+DoSpin:
+    ; Spin the wheel
+    mov edx, OFFSET spinMsg
+    call WriteString
+    
+    mov eax, 37
+    call RandomRange
+    mov ballNumber, eax
+    
+    ; Display result
+    mov edx, OFFSET ballLandedMsg
+    call WriteString
+    mov eax, ballNumber
+    call WriteDec
+    call Crlf
+    
+    ; Check bet type and determine win
+    cmp betType, 1
+    je CheckSpecificNumber
