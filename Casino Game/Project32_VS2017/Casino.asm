@@ -923,3 +923,23 @@ CheckEven:
     cmp edx, 0
     je RouletteEvenOddWin
     jmp RouletteLose
+
+CheckOdd:
+    ; Check if odd (divide by 2, check remainder)
+    mov eax, ballNumber
+    mov edx, 0
+    mov ecx, 2
+    div ecx
+    cmp edx, 1
+    je RouletteEvenOddWin
+    jmp RouletteLose
+
+RouletteNumberWin:
+    inc rouletteWins
+
+    mov edx, OFFSET rouletteNumberWinMsg
+    call WriteString
+    mov eax, 100
+    add balance, eax
+
+    ; Big win feedback
