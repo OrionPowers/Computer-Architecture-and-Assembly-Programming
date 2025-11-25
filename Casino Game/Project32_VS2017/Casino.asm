@@ -983,3 +983,23 @@ RouletteLose:
     ; Feedback with negative amount
     mov eax, wager
     neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET rouletteTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je RouletteStart
+    ret
+    
+InvalidPick:
+    mov edx, OFFSET invalidMsg
+    call WriteString
+    ret
+    
+Roulette ENDP
+
+;---------------------------------------
+CoinFlip PROC
+; Simple coin flip: pick heads (1) or tails (2)
+; Coin flips randomly
