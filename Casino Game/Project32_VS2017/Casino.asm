@@ -963,3 +963,23 @@ RouletteEvenOddWin:
 
     ; Feedback
     mov eax, wager
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET rouletteTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je RouletteStart
+    ret
+
+RouletteLose:
+    inc rouletteLosses
+
+    mov edx, OFFSET loseMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
