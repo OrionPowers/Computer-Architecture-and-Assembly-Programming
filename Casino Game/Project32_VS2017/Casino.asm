@@ -1003,3 +1003,24 @@ Roulette ENDP
 CoinFlip PROC
 ; Simple coin flip: pick heads (1) or tails (2)
 ; Coin flips randomly
+; Match = win
+;---------------------------------------
+    mov edx, OFFSET coinFlipTitle
+    call WriteString
+
+    ; Show rules if requested
+    mov edx, OFFSET coinFlipRules
+    call ShowRulesIfRequested
+
+CoinFlipStart:
+    ; Get user's choice
+    mov edx, OFFSET pickHeadsOrTails
+    call WriteString
+    call ReadInt
+    
+    ; Validate input (1 or 2)
+    cmp eax, 1
+    jl InvalidChoice
+    cmp eax, 2
+    jg InvalidChoice
+    
