@@ -943,3 +943,23 @@ RouletteNumberWin:
     add balance, eax
 
     ; Big win feedback
+    mov eax, 100
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET rouletteTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je RouletteStart
+    ret
+
+RouletteEvenOddWin:
+    inc rouletteWins
+
+    mov edx, OFFSET rouletteEvenOddWinMsg
+    call WriteString
+    mov eax, wager
+    add balance, eax
+
+    ; Feedback
+    mov eax, wager
