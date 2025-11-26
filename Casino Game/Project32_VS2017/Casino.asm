@@ -1044,3 +1044,23 @@ CoinFlipStart:
     jmp CheckWin
     
 ShowHeads:
+    mov edx, OFFSET headsMsg
+    call WriteString
+    
+CheckWin:
+    ; Check if won
+    mov eax, userPick
+    cmp eax, coinResult
+    je CoinWin
+
+    ; Lost
+    inc coinLosses
+
+    mov edx, OFFSET loseMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
