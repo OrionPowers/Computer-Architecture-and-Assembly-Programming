@@ -1104,3 +1104,23 @@ Slots PROC
 ; Slot machine: 3 reels spin (1-7)
 ; All 3 match = jackpot (+$100)
 ; 2 match = small win (+$20)
+; Otherwise = lose (-$20)
+;---------------------------------------
+    mov edx, OFFSET slotsTitle
+    call WriteString
+
+    ; Show rules if requested
+    mov edx, OFFSET slotsRules
+    call ShowRulesIfRequested
+
+SlotsStart:
+    mov edx, OFFSET spinningMsg
+    call WriteString
+
+    ; Add animation
+    call SlotsAnimation
+
+    ; Spin reel 1
+    mov eax, 7
+    call RandomRange
+    add eax, 1
