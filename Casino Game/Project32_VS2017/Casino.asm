@@ -1064,3 +1064,23 @@ CheckWin:
     ; Feedback with negative amount
     mov eax, wager
     neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET coinFlipTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je CoinFlipStart
+    ret
+
+CoinWin:
+    inc coinWins
+
+    mov edx, OFFSET winMsg
+    call WriteString
+    mov eax, wager
+    add balance, eax
+
+    ; Feedback with win amount
+    mov eax, wager
+    call CheckAndDisplayFeedback
