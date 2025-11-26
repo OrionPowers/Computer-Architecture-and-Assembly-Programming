@@ -1124,3 +1124,23 @@ SlotsStart:
     mov eax, 7
     call RandomRange
     add eax, 1
+    mov reel1, eax
+    
+    ; Spin reel 2
+    mov eax, 7
+    call RandomRange
+    add eax, 1
+    mov reel2, eax
+    
+    ; Spin reel 3
+    mov eax, 7
+    call RandomRange
+    add eax, 1
+    mov reel3, eax
+    
+    ; Display reels
+    mov al, '['
+    call WriteChar
+    mov al, ' '
+    call WriteChar
+    mov eax, reel1
