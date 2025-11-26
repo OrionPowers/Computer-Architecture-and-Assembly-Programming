@@ -1084,3 +1084,23 @@ CoinWin:
     ; Feedback with win amount
     mov eax, wager
     call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET coinFlipTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je CoinFlipStart
+    ret
+    
+InvalidChoice:
+    mov edx, OFFSET invalidMsg
+    call WriteString
+    ret
+    
+CoinFlip ENDP
+
+;---------------------------------------
+Slots PROC
+; Slot machine: 3 reels spin (1-7)
+; All 3 match = jackpot (+$100)
+; 2 match = small win (+$20)
