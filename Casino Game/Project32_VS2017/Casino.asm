@@ -1024,3 +1024,23 @@ CoinFlipStart:
     cmp eax, 2
     jg InvalidChoice
     
+    mov userPick, eax
+    
+    ; Flip the coin
+    mov edx, OFFSET flippingMsg
+    call WriteString
+    
+    mov eax, 2
+    call RandomRange
+    add eax, 1  ; Result is 1 or 2
+    mov coinResult, eax
+    
+    ; Display result
+    cmp coinResult, 1
+    je ShowHeads
+    
+    mov edx, OFFSET tailsMsg
+    call WriteString
+    jmp CheckWin
+    
+ShowHeads:
