@@ -1144,3 +1144,23 @@ SlotsStart:
     mov al, ' '
     call WriteChar
     mov eax, reel1
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov al, ']'
+    call WriteChar
+    mov al, ' '
+    call WriteChar
+    
+    mov al, '['
+    call WriteChar
+    mov al, ' '
+    call WriteChar
+    mov eax, reel2
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov al, ']'
+    call WriteChar
+    mov al, ' '
+    call WriteChar
