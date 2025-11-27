@@ -1164,3 +1164,23 @@ SlotsStart:
     call WriteChar
     mov al, ' '
     call WriteChar
+    
+    mov al, '['
+    call WriteChar
+    mov al, ' '
+    call WriteChar
+    mov eax, reel3
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov al, ']'
+    call WriteChar
+    call Crlf
+    
+    ; Check for wins
+    ; First check if all 3 match
+    mov eax, reel1
+    cmp eax, reel2
+    jne CheckTwoMatch
+    cmp eax, reel3
+    jne CheckTwoMatch
