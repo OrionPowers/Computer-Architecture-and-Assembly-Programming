@@ -1184,3 +1184,24 @@ SlotsStart:
     jne CheckTwoMatch
     cmp eax, reel3
     jne CheckTwoMatch
+    
+    ; All 3 match - Jackpot!
+    inc slotsWins
+
+    mov edx, OFFSET jackpotMsg
+    call WriteString
+    mov eax, 100
+    add balance, eax
+
+    ; Feedback
+    mov eax, 100
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET slotsTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je SlotsStart
+    ret
+
+CheckTwoMatch:
