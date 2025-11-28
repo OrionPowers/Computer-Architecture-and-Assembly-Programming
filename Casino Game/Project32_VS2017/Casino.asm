@@ -1285,3 +1285,23 @@ DiceHighLowStart:
     jl InvalidDiceChoice
     cmp eax, 2
     jg InvalidDiceChoice
+
+    mov highLowPick, eax
+
+    ; Roll dice
+    mov edx, OFFSET rollingDiceMsg
+    call WriteString
+
+    ; Roll dice 1 (1-6)
+    mov eax, 6
+    call RandomRange
+    add eax, 1
+    mov diceRoll1, eax
+
+    ; Roll dice 2 (1-6)
+    mov eax, 6
+    call RandomRange
+    add eax, 1
+    mov diceRoll2, eax
+
+    ; Calculate sum
