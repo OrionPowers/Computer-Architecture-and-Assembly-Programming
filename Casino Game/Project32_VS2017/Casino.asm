@@ -1265,3 +1265,23 @@ DiceHighLow PROC
 ; Roll 2 dice (1-6 each), sum them
 ; Exactly 7 = house wins (-$20)
 ; Correct prediction = win $20, wrong = lose $20
+;---------------------------------------
+    ; Display title
+    mov edx, OFFSET diceTitle
+    call WriteString
+
+    ; Show rules if requested
+    mov edx, OFFSET diceRules
+    call ShowRulesIfRequested
+
+DiceHighLowStart:
+    ; Get user's prediction (1=HIGH, 2=LOW)
+    mov edx, OFFSET highLowPrompt
+    call WriteString
+    call ReadInt
+
+    ; Validate input (1 or 2)
+    cmp eax, 1
+    jl InvalidDiceChoice
+    cmp eax, 2
+    jg InvalidDiceChoice
