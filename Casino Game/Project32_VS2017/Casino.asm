@@ -1225,3 +1225,23 @@ CheckTwoMatch:
     call WriteString
     mov eax, wager
     sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET slotsTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je SlotsStart
+    ret
+
+TwoMatch:
+    inc slotsWins
+
+    mov edx, OFFSET twoMatchMsg
+    call WriteString
+    mov eax, 20
+    add balance, eax
