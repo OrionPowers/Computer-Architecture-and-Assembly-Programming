@@ -1245,3 +1245,23 @@ TwoMatch:
     call WriteString
     mov eax, 20
     add balance, eax
+
+    ; Feedback
+    mov eax, 20
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET slotsTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je SlotsStart
+    ret
+    
+Slots ENDP
+
+;---------------------------------------
+DiceHighLow PROC
+; User bets if dice sum will be >7 (HIGH) or <7 (LOW)
+; Roll 2 dice (1-6 each), sum them
+; Exactly 7 = house wins (-$20)
+; Correct prediction = win $20, wrong = lose $20
