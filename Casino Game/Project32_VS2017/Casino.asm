@@ -1205,3 +1205,23 @@ SlotsStart:
     ret
 
 CheckTwoMatch:
+    ; Check if any 2 match
+    mov eax, reel1
+    cmp eax, reel2
+    je TwoMatch
+
+    mov eax, reel1
+    cmp eax, reel3
+    je TwoMatch
+
+    mov eax, reel2
+    cmp eax, reel3
+    je TwoMatch
+
+    ; No match
+    inc slotsLosses
+
+    mov edx, OFFSET noMatchMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
