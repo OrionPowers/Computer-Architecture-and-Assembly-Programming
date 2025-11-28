@@ -1305,3 +1305,23 @@ DiceHighLowStart:
     mov diceRoll2, eax
 
     ; Calculate sum
+    mov eax, diceRoll1
+    add eax, diceRoll2
+    mov diceSum, eax
+
+    ; Display dice results
+    mov edx, OFFSET dice1Msg
+    call WriteString
+    mov eax, diceRoll1
+    call WriteDec
+    call Crlf
+
+    mov edx, OFFSET dice2Msg
+    call WriteString
+    mov eax, diceRoll2
+    call WriteDec
+    call Crlf
+
+    mov edx, OFFSET diceSumMsg
+    call WriteString
+    mov eax, diceSum
