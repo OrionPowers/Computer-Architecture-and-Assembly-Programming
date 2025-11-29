@@ -1386,3 +1386,23 @@ DiceWin:
     ; Play again prompt
     mov edx, OFFSET diceTitle
     call PlayAgainPrompt
+    cmp eax, 1
+    je DiceHighLowStart
+    ret
+
+ShowHighWin:
+    inc diceWins
+
+    mov edx, OFFSET highWinMsg
+    call WriteString
+    mov eax, wager
+    add balance, eax
+
+    ; Feedback
+    mov eax, wager
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET diceTitle
+    call PlayAgainPrompt
+    cmp eax, 1
