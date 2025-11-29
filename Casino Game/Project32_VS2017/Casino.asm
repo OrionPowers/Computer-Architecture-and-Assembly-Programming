@@ -1325,3 +1325,23 @@ DiceHighLowStart:
     mov edx, OFFSET diceSumMsg
     call WriteString
     mov eax, diceSum
+    call WriteDec
+    call Crlf
+
+    ; Check for exactly 7 (house wins)
+    cmp diceSum, 7
+    je DiceHouseWins
+
+    ; Check if HIGH bet (1)
+    cmp highLowPick, 1
+    je CheckHigh
+
+    ; LOW bet (2) - must be <7
+    cmp diceSum, 7
+    jl DiceWin
+    jmp DiceLose
+
+CheckHigh:
+    ; HIGH bet - must be >7
+    cmp diceSum, 7
+    jg DiceWin
