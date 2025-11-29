@@ -1406,3 +1406,23 @@ ShowHighWin:
     mov edx, OFFSET diceTitle
     call PlayAgainPrompt
     cmp eax, 1
+    je DiceHighLowStart
+    ret
+
+DiceLose:
+    inc diceLosses
+
+    mov edx, OFFSET loseMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET diceTitle
+    call PlayAgainPrompt
+    cmp eax, 1
