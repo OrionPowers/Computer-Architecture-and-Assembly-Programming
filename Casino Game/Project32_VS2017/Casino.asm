@@ -1345,3 +1345,24 @@ CheckHigh:
     ; HIGH bet - must be >7
     cmp diceSum, 7
     jg DiceWin
+    jmp DiceLose
+
+DiceHouseWins:
+    inc diceLosses
+
+    mov edx, OFFSET houseWinsMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET diceTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je DiceHighLowStart
+    ret
