@@ -1366,3 +1366,23 @@ DiceHouseWins:
     cmp eax, 1
     je DiceHighLowStart
     ret
+
+DiceWin:
+    ; Display appropriate win message
+    cmp highLowPick, 1
+    je ShowHighWin
+
+    inc diceWins
+
+    mov edx, OFFSET lowWinMsg
+    call WriteString
+    mov eax, wager
+    add balance, eax
+
+    ; Feedback
+    mov eax, wager
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET diceTitle
+    call PlayAgainPrompt
