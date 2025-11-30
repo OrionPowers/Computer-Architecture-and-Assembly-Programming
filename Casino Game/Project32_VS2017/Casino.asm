@@ -1426,3 +1426,23 @@ DiceLose:
     mov edx, OFFSET diceTitle
     call PlayAgainPrompt
     cmp eax, 1
+    je DiceHighLowStart
+    ret
+
+InvalidDiceChoice:
+    mov edx, OFFSET invalidMsg
+    call WriteString
+    ret
+
+DiceHighLow ENDP
+
+;---------------------------------------
+Keno PROC
+; Simplified Keno: pick 3 numbers (1-10)
+; Draw 5 random numbers (1-10)
+; Count matches: 3=$100, 2=$20, 1=$5, 0=-$20
+;---------------------------------------
+    ; Display title
+    mov edx, OFFSET kenoTitle
+    call WriteString
+
