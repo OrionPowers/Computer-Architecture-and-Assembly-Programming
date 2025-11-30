@@ -1466,3 +1466,23 @@ KenoStart:
     mov edx, OFFSET pickNum2Msg
     call WriteString
     call ReadInt
+
+    cmp eax, 1
+    jl InvalidKenoChoice
+    cmp eax, 10
+    jg InvalidKenoChoice
+    mov kenoNum2, eax
+
+    mov edx, OFFSET pickNum3Msg
+    call WriteString
+    call ReadInt
+
+    cmp eax, 1
+    jl InvalidKenoChoice
+    cmp eax, 10
+    jg InvalidKenoChoice
+    mov kenoNum3, eax
+
+    ; Draw 5 random numbers
+    mov edx, OFFSET drawingMsg
+    call WriteString
