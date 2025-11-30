@@ -1446,3 +1446,23 @@ Keno PROC
     mov edx, OFFSET kenoTitle
     call WriteString
 
+    ; Show rules if requested
+    mov edx, OFFSET kenoRules
+    call ShowRulesIfRequested
+
+KenoStart:
+    ; Get 3 numbers from user
+    mov edx, OFFSET pickNum1Msg
+    call WriteString
+    call ReadInt
+
+    ; Validate (1-10)
+    cmp eax, 1
+    jl InvalidKenoChoice
+    cmp eax, 10
+    jg InvalidKenoChoice
+    mov kenoNum1, eax
+
+    mov edx, OFFSET pickNum2Msg
+    call WriteString
+    call ReadInt
