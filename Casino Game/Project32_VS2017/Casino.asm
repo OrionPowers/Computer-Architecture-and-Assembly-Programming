@@ -1486,3 +1486,23 @@ KenoStart:
     ; Draw 5 random numbers
     mov edx, OFFSET drawingMsg
     call WriteString
+
+    mov eax, 10
+    call RandomRange
+    add eax, 1
+    mov kenoDrawn1, eax
+
+    mov eax, 10
+    call RandomRange
+    add eax, 1
+    mov kenoDrawn2, eax
+
+    mov eax, 10
+    call RandomRange
+    add eax, 1
+    mov kenoDrawn3, eax
+
+    mov eax, 10
+    call RandomRange
+    add eax, 1
+    mov kenoDrawn4, eax
