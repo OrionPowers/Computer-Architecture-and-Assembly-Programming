@@ -1506,3 +1506,23 @@ KenoStart:
     call RandomRange
     add eax, 1
     mov kenoDrawn4, eax
+
+    mov eax, 10
+    call RandomRange
+    add eax, 1
+    mov kenoDrawn5, eax
+
+    ; Display drawn numbers
+    mov edx, OFFSET drawnNumbersMsg
+    call WriteString
+    mov eax, kenoDrawn1
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov eax, kenoDrawn2
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov eax, kenoDrawn3
+    call WriteDec
+    mov al, ' '
