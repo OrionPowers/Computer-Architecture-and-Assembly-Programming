@@ -1547,3 +1547,23 @@ KenoStart:
     mov al, ' '
     call WriteChar
     mov eax, kenoNum3
+    call WriteDec
+    call Crlf
+
+    ; Count matches
+    mov kenoMatches, 0
+
+    ; Check kenoNum1 against all drawn
+    mov eax, kenoNum1
+    cmp eax, kenoDrawn1
+    je IncrementMatch1
+    cmp eax, kenoDrawn2
+    je IncrementMatch1
+    cmp eax, kenoDrawn3
+    je IncrementMatch1
+    cmp eax, kenoDrawn4
+    je IncrementMatch1
+    cmp eax, kenoDrawn5
+    je IncrementMatch1
+    jmp CheckNum2
+
