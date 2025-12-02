@@ -1567,3 +1567,23 @@ KenoStart:
     je IncrementMatch1
     jmp CheckNum2
 
+IncrementMatch1:
+    inc kenoMatches
+
+CheckNum2:
+    ; Check kenoNum2 against all drawn
+    mov eax, kenoNum2
+    cmp eax, kenoDrawn1
+    je IncrementMatch2
+    cmp eax, kenoDrawn2
+    je IncrementMatch2
+    cmp eax, kenoDrawn3
+    je IncrementMatch2
+    cmp eax, kenoDrawn4
+    je IncrementMatch2
+    cmp eax, kenoDrawn5
+    je IncrementMatch2
+    jmp CheckNum3
+
+IncrementMatch2:
+    inc kenoMatches
