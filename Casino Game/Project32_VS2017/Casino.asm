@@ -1526,3 +1526,24 @@ KenoStart:
     mov eax, kenoDrawn3
     call WriteDec
     mov al, ' '
+    call WriteChar
+    mov eax, kenoDrawn4
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov eax, kenoDrawn5
+    call WriteDec
+    call Crlf
+
+    ; Display user's numbers
+    mov edx, OFFSET yourNumbersMsg
+    call WriteString
+    mov eax, kenoNum1
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov eax, kenoNum2
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+    mov eax, kenoNum3
