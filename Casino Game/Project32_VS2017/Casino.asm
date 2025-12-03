@@ -1627,3 +1627,23 @@ Keno0Match:
     inc kenoLosses
 
     mov edx, OFFSET keno0MatchMsg
+    call WriteString
+    mov eax, wager
+    sub balance, eax
+
+    ; Feedback with negative amount
+    mov eax, wager
+    neg eax
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET kenoTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je KenoStart
+    ret
+
+Keno1Match:
+    inc kenoWins
+
+    mov edx, OFFSET keno1MatchMsg
