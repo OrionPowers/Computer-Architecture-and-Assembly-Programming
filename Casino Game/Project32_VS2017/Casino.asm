@@ -1607,3 +1607,23 @@ IncrementMatch3:
     inc kenoMatches
 
 DisplayMatches:
+    ; Display match count
+    mov edx, OFFSET matchesMsg
+    call WriteString
+    mov eax, kenoMatches
+    call WriteDec
+    call Crlf
+
+    ; Determine payout based on matches
+    cmp kenoMatches, 3
+    je Keno3Match
+    cmp kenoMatches, 2
+    je Keno2Match
+    cmp kenoMatches, 1
+    je Keno1Match
+    ; 0 matches falls through
+
+Keno0Match:
+    inc kenoLosses
+
+    mov edx, OFFSET keno0MatchMsg
