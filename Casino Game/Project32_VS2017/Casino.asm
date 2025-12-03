@@ -1587,3 +1587,23 @@ CheckNum2:
 
 IncrementMatch2:
     inc kenoMatches
+
+CheckNum3:
+    ; Check kenoNum3 against all drawn
+    mov eax, kenoNum3
+    cmp eax, kenoDrawn1
+    je IncrementMatch3
+    cmp eax, kenoDrawn2
+    je IncrementMatch3
+    cmp eax, kenoDrawn3
+    je IncrementMatch3
+    cmp eax, kenoDrawn4
+    je IncrementMatch3
+    cmp eax, kenoDrawn5
+    je IncrementMatch3
+    jmp DisplayMatches
+
+IncrementMatch3:
+    inc kenoMatches
+
+DisplayMatches:
