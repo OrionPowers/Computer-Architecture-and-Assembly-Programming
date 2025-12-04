@@ -1687,3 +1687,24 @@ Keno3Match:
     mov edx, OFFSET keno3MatchMsg
     call WriteString
     mov eax, 100
+    add balance, eax
+
+    ; Big win feedback
+    mov eax, 100
+    call CheckAndDisplayFeedback
+
+    ; Play again prompt
+    mov edx, OFFSET kenoTitle
+    call PlayAgainPrompt
+    cmp eax, 1
+    je KenoStart
+    ret
+
+InvalidKenoChoice:
+    mov edx, OFFSET invalidMsg
+    call WriteString
+    ret
+
+Keno ENDP
+
+END main
